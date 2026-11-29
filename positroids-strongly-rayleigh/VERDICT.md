@@ -63,8 +63,12 @@ an exact or formal proof:
 - Loops and parallel elements do not affect the HPP, so a smallest example is simple. A simple
   rank-3 positroid on `ℤ_n` is given by its lines: cyclic intervals of size `≥ 3`, any two sharing
   at most one point. This was checked exactly against all rank-3 positroids generated from Grassmann
-  necklaces (bases by Oh's theorem) for `n ≤ 10`: the simple ones give exactly these configurations.
-  For `n = 11, 12, 13` the description is used without that check. Up to rotation and reflection
+  necklaces (bases by Oh's theorem) for `5 ≤ n ≤ 10`: the simple ones give exactly these
+  configurations. The direction the scan needs, that every line is a cyclic interval, holds for all
+  `n`: a line `L` that is not one has `a, c, e ∈ L` and `b, d ∉ L` with `a, b, c, d` in cyclic order,
+  and the columns `a, b, c, d, e` of a totally nonnegative representation give a simple rank-3
+  positroid on 5 elements with a non-interval line; the `n = 5` enumeration (16 positroids) has
+  none. Up to rotation and reflection
   there are 8, 13, 24, 40, 71, 119, 216, 372 configurations for
   `n = 6, …, 13`.
 - `scan_rank3.py N` minimises every Rayleigh difference `D_ij / |y|⁴` of every configuration:
