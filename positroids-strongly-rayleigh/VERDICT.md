@@ -1,4 +1,4 @@
-# Are positroids strongly Rayleigh? No, already in rank 3
+# Are positroids strongly Rayleigh? No: a 13-element rank-3 positroid, the smallest in rank 3
 
 **Status: `formal`** (answer: negative)
 
@@ -45,9 +45,33 @@ Second certificate (via Brändén, Adv. Math. 216 (2007), Thm 5.6): at `y_0 = y_
 `y_k = 2` for `k ∈ {4,…,7, 9,…,12}`, writing `B_M = a + b z_3 + c z_8 + d z_3 z_8`, the Rayleigh
 difference is `bc − ad = −32 < 0`.
 
-Found by numerically minimising Rayleigh differences over rank-3 positroids (points on the boundary
-of a convex polygon, at most 13 points), then solving the bilinear equation in `z_3, z_8` exactly
-over `ℚ(i)`. Minimality is not claimed.
+## Smallest in rank 3 (numerical, not formal)
+
+`M` is the smallest rank-3 positroid without the HPP, and on 13 elements the only one up to rotation
+and reflection of the cyclic order. This part is supported by an exhaustive numerical scan, not by
+an exact or formal proof:
+
+- Loops and parallel elements do not affect the HPP, so a smallest example is simple. A simple
+  rank-3 positroid on `ℤ_n` is given by its lines: cyclic intervals of size `≥ 3`, any two sharing
+  at most one point. This was checked exactly against all rank-3 positroids generated from Grassmann
+  necklaces (bases by Oh's theorem) for `n ≤ 10`: the simple ones give exactly these configurations.
+  For `n = 11, 12, 13` the description is used without that check. Up to rotation and reflection
+  there are 8, 13, 24, 40, 71, 119, 216, 372 configurations for
+  `n = 6, …, 13`.
+- `scan_rank3.py N` minimises every Rayleigh difference `D_ij / |y|⁴` of every configuration:
+  for each pair class, 200 L-BFGS-B starts in the subspace where points on the same lines share a
+  value, plus 40 starts in full space. On the known example it finds `−0.0335` on every seed, while
+  plain random starts find it in about 1 of 50 runs.
+- Result: no negative value for any of the 491 configurations with `n ≤ 12` (for `n = 12`, a second
+  pass with new seeds and 120 full-space starts per pair class agrees); for `n = 13`, exactly one
+  configuration is negative, `M`, with minimum `−0.0335`.
+
+Not covered: positroids of rank `≥ 4` on 9 to 12 elements, so `M` is not claimed to be the smallest
+positroid overall. (arXiv:2309.17091 reports that none of the non-HPP matroids on 8 elements it
+examined is a positroid.)
+
+The certificate was obtained from the numerical minimiser by rounding to an integer point and
+solving the bilinear equation in `z_3, z_8` exactly over `ℚ(i)`.
 
 ## Checks run
 

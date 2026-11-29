@@ -7,4 +7,4 @@ exact checks run are in each target's VERDICT.md.
 
 | Target | Question | Answer | Status |
 |---|---|---|---|
-| [`positroids-strongly-rayleigh`](positroids-strongly-rayleigh/VERDICT.md) | Marcott 2016; Problem 32 of arXiv:2309.17091; Tewari 2024, Problem 35: are (rank-3) positroids strongly Rayleigh / HPP? | No: 13-element rank-3 positroid | `formal` |
+| [`positroids-strongly-rayleigh`](positroids-strongly-rayleigh/VERDICT.md) | Marcott 2016; Problem 32 of arXiv:2309.17091; Tewari 2024, Problem 35: are (rank-3) positroids strongly Rayleigh / HPP? | No: 13-element rank-3 positroid (smallest and unique in rank 3, by numerical scan) | `formal` |
