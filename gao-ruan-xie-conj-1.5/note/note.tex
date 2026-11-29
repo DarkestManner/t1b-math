@@ -1,0 +1,239 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\M}{\mathsf{M}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\qbinom}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{q}}
+
+\title[Log-concavity of inverse $Z$-polynomials in rank $\le 4$]{The inverse $Z$-polynomial of a matroid is log-concave in rank at most four}
+\author{[Author name]}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Gao, Ruan and Xie conjectured that the coefficients of the inverse $Z$-polynomial $Y_\M(t)$ of every matroid $\M$ form a log-concave sequence with no internal zeros. We prove the conjecture for all matroids of rank at most four. The key input is an elementary inequality for rank-four geometric lattices, $\sum_{H}\ell_H \ge h+2\ell-4$ (planes $H$, lines, line counts $\ell_H$), proved by deletion; its combinatorial part is formalised in Lean~4. We also record an alternating-sum identity for the coefficients of $Y_\M$, the closed form of $Y$ for projective geometries (whose log-concavity ratios tend to $1$, so the conjecture would be sharp), and the exact polynomials $Y$ and $Q$ of the extended binary Golay matroid, which are log-concave although its Kazhdan--Lusztig and $Z$-polynomials are not real-rooted.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\M$ be a loopless matroid with lattice of flats $\cL(\M)$, Kazhdan--Lusztig polynomial $P_\M$ and inverse Kazhdan--Lusztig polynomial $Q_\M$ \cite{EPW,GX}. Following Ferroni, Matherne, Stevens and Vecchi \cite{FMSV} and Gao, Ruan and Xie \cite{GRX}, the \emph{inverse $Z$-polynomial} is
+\[
+ Y_\M(t)=\sum_{F\in\cL(\M)} \lvert\mu(\M/F)\rvert\, t^{\rk(\M/F)}\, Q_{\M|_F}(t),
+\]
+where $\mu(\M/F)=\mu_{\cL(\M)}(F,E)$. (We use $(-1)^{\rk(\M/F)}\mu(\M/F)=\lvert\mu(\M/F)\rvert$, by Rota's sign theorem.) For a matroid with loops one sets $Y_\M=Y_{\M\setminus\mathrm{loops}}$; $Y_\M$ depends only on $\cL(\M)$.
+
+\begin{conjecture}[{\cite[Conjecture~1.5]{GRX}}]\label{conj}
+For every matroid $\M$, the coefficients of $Y_\M(t)$ form a log-concave sequence with no internal zeros.
+\end{conjecture}
+
+Gao, Ruan and Xie proved Conjecture~\ref{conj} for sparse paving matroids \cite[Theorem~1.6]{GRX}; it is listed as open in \cite[Conjecture~1.1(d)]{BFMN}, where it is checked for all corank-two matroids on at most $35$ elements.
+
+\begin{theorem}\label{thm:main}
+Conjecture~\ref{conj} holds for every matroid of rank at most $4$. More precisely, if $\M$ is simple of rank $4$ on $n$ points and $Y_\M=a_0+a_1t+a_2t^2+a_1t^3+a_0t^4$, then
+\[
+ a_2-a_1=W_2-W_1\ \ge 0
+ \qquad\text{and}\qquad
+ (a_1-a_0)-(a_2-a_1)\ \ge\ n-3\ \ge 1,
+\]
+where $W_k$ is the number of flats of rank $k$. Consequently $a_1^2-a_0a_2\ge a_1(n-3)>0$ and $a_2\ge a_1$.
+\end{theorem}
+
+Since all coefficients are positive, Theorem~\ref{thm:main} also gives the unimodality conjecture \cite[Conjecture~1.4]{GRX} in rank at most $4$.
+
+The second inequality is a statement about incidences of lines and planes (Theorem~\ref{thm:psi}) which holds for \emph{every} matroid of rank four, simple or not, and whose proof is a short deletion argument. Section~\ref{sec:proj} shows that for projective geometries all log-concavity ratios of $Y$ are explicit and tend to $1$ as $q\to\infty$; Section~\ref{sec:golay} computes $Y$ and $Q$ for the extended binary Golay matroid $G_{24}$. Section~\ref{sec:rank5} explains why the method does not immediately extend to rank five.
+
+\section{Preliminaries}
+
+We use the characterisation of $Q$ and $Y$ from \cite[Theorem~2.2]{BFMN} (see also \cite{BHMPW,FMSV,GRX}): there is a unique assignment of polynomials $Q_\M,Y_\M\in\mathbb{Z}[t]$ to loopless matroids such that $Q_\M=1$ if $\rk\M=0$, $\deg Q_\M<\tfrac12\rk \M$ if $\rk\M>0$, and the polynomial $Y_\M$ defined above is palindromic of degree $\rk\M$. All coefficients of $Q_\M$ are non-negative \cite{BHMPW}.
+
+Write $Y_\M(t)=\sum_i a_i(\M)t^i$, and put $a_i(\M)=0$ for $i<0$ or $i>\rk\M$. Palindromicity reads $a_i(\M)=a_{\rk\M-i}(\M)$.
+
+\section{An alternating-sum identity}
+
+\begin{lemma}\label{lem:alt}
+Let $\M$ be loopless of rank $r\ge1$. Then
+\[
+ (-1)^r\,Q_\M(t)=\sum_{G\in\cL(\M)}(-1)^{\rk G}\,t^{\,r-\rk G}\,Y_{\M|_G}(t),
+\]
+and consequently, for every $0\le i\le r/2$,
+\begin{equation}\label{eq:alt}
+ \sum_{G\in\cL(\M)} (-1)^{\rk G}\, a_i(\M|_G)=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Insert the definition of $Y_{\M|_G}$; flats of $\M|_G$ are the flats $F\subseteq G$ of $\M$, and $\mu(\M|_G/F)=\mu(F,G)$. The right-hand side becomes
+\[
+ \sum_{F}Q_{\M|_F}(t)\,t^{\,r-\rk F}\sum_{F\le G}(-1)^{\rk G}\lvert\mu(F,G)\rvert
+ =\sum_{F}(-1)^{\rk F}Q_{\M|_F}(t)\,t^{\,r-\rk F}\sum_{F\le G}\mu(F,G),
+\]
+and the inner sum is $\delta_{F,E}$. For the second statement take the coefficient of $t^{r-i}$: as $r-i\ge r/2>\deg Q_\M$ the left side contributes $0$, and on the right $[t^{\rk G-i}]Y_{\M|_G}=a_{\rk G-i}(\M|_G)=a_i(\M|_G)$ by palindromicity.
+\end{proof}
+
+\begin{corollary}\label{cor:low}
+Let $\M$ be simple. In rank $1$, $Y=1+t$. In rank $2$ with $n$ points, $Y=(n-1)+nt+(n-1)t^2$. In rank $3$ with $n$ points and $\ell$ lines, $a_1-a_0=\ell-1$. In rank $4$ with $n$ points, $\ell$ lines, $h$ planes, and $f=\sum_{H}\ell_H$ incidences between lines and planes,
+\[
+ a_2-a_1=\ell-n,\qquad a_1-a_0=f-h-\ell+1 .
+\]
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{eq:alt} to $i=0,1,2$, grouping flats by rank and using lower ranks recursively. For instance, in rank $4$ and $i=2$ one gets $a_2(\M)=\sum_H a_1(\M|_H)-\sum_L(\lvert L\rvert-1)$, and for $i=1$, $a_1(\M)=\sum_H a_1(\M|_H)-\sum_L\lvert L\rvert+n$; subtracting gives $a_2-a_1=\ell-n$. Similarly $a_0(\M)=\sum_H a_0(\M|_H)-\sum_L(\lvert L\rvert-1)+n-1$, and $a_1(\M|_H)-a_0(\M|_H)=\ell_H-1$ gives $a_1-a_0=\sum_H(\ell_H-1)-\ell+1$.
+\end{proof}
+
+\begin{remark}\label{rem:gap}
+Combining palindromicity with the definition gives, for $0\le i\le r/2$,
+$a_i(\M)=\sum_F q_{\rk F-i}(\M|_F)\,\lvert\mu(\M/F)\rvert$ with $q_j=[t^j]Q$. In even rank $r=2m$ the central difference is therefore
+\[
+ a_m-a_{m-1}=\sum_{\rk F\le 2m-1}\bigl(q_{\rk F-m}(\M|_F)-q_{\rk F-m+1}(\M|_F)\bigr)\,\lvert\mu(\M/F)\rvert ,
+\]
+so a failure of unimodality at the centre requires restrictions with increasing inverse Kazhdan--Lusztig coefficients. In rank $6$ this specialises to the flag-count formula $a_3-a_2=\sum_{X}(W_2(X)-W_1(X))-\sum_{Y}(W_2(Y)-1)+\sum_L(\lvert L\rvert-1)$, the sums running over flats of rank $4$, $3$, $2$; we do not know whether it is always non-negative.
+\end{remark}
+
+\section{Lines and planes in rank four}
+
+For a matroid $\M$ of rank $4$ let $\ell,h$ be the numbers of lines (rank-$2$ flats) and planes (rank-$3$ flats), $f$ the number of pairs (line, plane) with the line contained in the plane, and put
+\[
+ \psi'(\M)=f-h-2\ell+4 .
+\]
+
+\begin{theorem}\label{thm:psi}
+$\psi'(\M)\ge 0$ for every matroid $\M$ of rank $4$.
+\end{theorem}
+
+\begin{proof}
+We use the rank function $r$ and closure $\mathrm{cl}$. Two facts are used throughout: every line lies in at least two planes (pick $x\notin L$, then $y\notin\mathrm{cl}(L\cup x)$, and take $\mathrm{cl}(L\cup x)\neq\mathrm{cl}(L\cup y)$), and hence $f\ge 2\ell$.
+
+\emph{Base.} If $\lvert E\rvert\le 4$ then $\M$ is free on four elements, $h\le\binom43=4$, and $\psi'\ge 2\ell-h-2\ell+4\ge0$.
+
+\emph{Step.} If $\lvert E\rvert>4$, some $e$ is not a coloop (otherwise $r(E\setminus S)=r(E)-\lvert S\rvert$ for all $S$, forcing $\lvert E\rvert\le 4$), and $\M\setminus e$ has rank $4$. The flats of $\M\setminus e$ are exactly the sets $F\setminus e$ with $F$ a flat of $\M$, and $G\mapsto\mathrm{cl}_\M(G)$ inverts $F\mapsto F\setminus e$ on flats with $r(F\setminus e)=r(F)$. Hence the lines of $\M\setminus e$ correspond bijectively to the set $A_L$ of lines $L$ of $\M$ with $r(L\setminus e)=2$, the planes to the set $A_H$ of planes with $r(H\setminus e)=3$, and incidence is preserved, since $L\setminus e\subseteq H\setminus e$ iff $L\subseteq H$ (apply $\mathrm{cl}$). Let $B_L,B_H$ be the complementary sets of lines and planes. The incidences of $\M$ split into three disjoint classes:
+\begin{itemize}
+\item pairs in $A_L\times A_H$, which number $f(\M\setminus e)$;
+\item pairs whose line lies in $B_L$, which number at least $2\lvert B_L\rvert$;
+\item pairs in $A_L\times B_H$, which number at least $\lvert B_H\rvert$.
+\end{itemize}
+For the last class: if $H\in B_H$ then $e\in H$, $H\setminus e$ is a flat of rank~$2$ (as $e\notin\mathrm{cl}(H\setminus e)$), $H\setminus e\in A_L$, and $H\setminus e\subseteq H$. Hence $f(\M)\ge f(\M\setminus e)+2\lvert B_L\rvert+\lvert B_H\rvert$, while $\ell(\M)=\ell(\M\setminus e)+\lvert B_L\rvert$ and $h(\M)=h(\M\setminus e)+\lvert B_H\rvert$. Thus $\psi'(\M)\ge\psi'(\M\setminus e)$, and induction on $\lvert E\rvert$ concludes.
+\end{proof}
+
+\begin{remark}
+The three classes partition all incidences, and each plane in $B_H$ contains exactly one line of $A_L$, namely $H\setminus e$. The proof therefore gives the exact increment
+$\psi'(\M)-\psi'(\M\setminus e)=\sum_{L\in B_L}(h_L-2)$, where $B_L$ is the set of lines $L$ with $r(L\setminus e)\le1$ (necessarily $e\in L$) and $h_L$ is the number of planes containing $L$. The same identity follows from the deletion formula of Braden, Ferroni, Matherne and Nepal \cite[Theorem~1.4]{BFMN} applied to the functional $2a_1-a_0-a_2$.
+\end{remark}
+
+\begin{lemma}[Dowling--Wilson in rank four]\label{lem:dw}
+If $\M$ is simple of rank $4$ on $n$ points, then $\ell\ge n$.
+\end{lemma}
+
+\begin{proof}
+The points and lines of $\M$ form a linear space in which not all points are collinear: two points lie on exactly one line, namely the closure of the pair. The de Bruijn--Erd\H{o}s theorem \cite{dBE} gives $\ell\ge n$. (This is the case $k=2$ of \cite{DW}.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $Y$ depends only on $\cL(\M)$ we may assume $\M$ simple. All coefficients are positive, as $a_0=\lvert\mu(\M)\rvert>0$ and each rank level of flats contributes; so there are no internal zeros.
+\begin{itemize}
+\item In rank $\le1$ there is nothing to prove.
+\item In rank $2$, $n^2\ge(n-1)^2$.
+\item In rank $3$, $a_1\ge a_0$ by Corollary~\ref{cor:low}, which is all that is needed.
+\end{itemize}
+In rank $4$ put $D=a_1-a_0$ and $E=a_2-a_1$. By Corollary~\ref{cor:low}, Lemma~\ref{lem:dw} and Theorem~\ref{thm:psi},
+\[
+ E=\ell-n\ge0,
+ \qquad
+ D-E=f-h-2\ell+n+1=\psi'(\M)+n-3\ge n-3\ge 1 .
+\]
+Then $a_1^2-a_0a_2=a_1^2-(a_1-D)(a_1+E)=a_1(D-E)+DE\ge a_1(n-3)>0$, and $a_2^2-a_1a_3=a_2^2-a_1^2\ge0$. The remaining inequality follows by symmetry.
+\end{proof}
+
+\section{Projective geometries}\label{sec:proj}
+
+\begin{proposition}\label{prop:pg}
+For $\M=\mathrm{PG}(r-1,q)$,
+\[
+ Y_\M(t)=\sum_{k=0}^{r}\qbinom{r}{k}\,q^{\binom k2+\binom{r-k}2}\,t^{k},
+ \qquad
+ \frac{a_i^2}{a_{i-1}a_{i+1}}=\frac{(q^{r-i+1}-1)(q^{i+1}-1)}{(q^{r-i+1}-q)(q^{i+1}-q)}>1 .
+\]
+In particular $Y_\M$ is log-concave, and every ratio tends to $1$ as $q\to\infty$.
+\end{proposition}
+
+\begin{proof}
+We show $Q_N=q^{\binom{\rk N}2}=\lvert\mu(N)\rvert$ for every projective geometry $N$, by induction on rank (this is also stated in \cite[\S4]{BFMN}, after Vecchi). Every restriction and every contraction of a projective geometry is again a projective geometry. So if the claim holds below rank $r$, the polynomial $Y_\M$ with $Q_\M$ replaced by the constant $q^{\binom r2}$ is the displayed one. It is palindromic since $\qbinom rk=\qbinom r{r-k}$. Moreover $Q_\M$ is determined by palindromicity and $\deg Q_\M<r/2$ once the $Q_{\M|_F}$ for $F\ne E$ are known. Hence $Q_\M=q^{\binom r2}$. The ratio is a direct computation.
+\end{proof}
+
+In all our experiments projective geometries were the extremal (tightest) examples: deleting points or subspaces, adding free points, or truncating increased the minimal log-concavity ratio.
+
+\section{The extended binary Golay matroid}\label{sec:golay}
+
+Since $Y$ is a valuative invariant \cite[Theorem~1.2]{GRX}, Eberhardt's condensed Schubert expansion \cite[\S3, \S6]{Eb} expresses $Y_{G_{24}}$ as an integer combination of nine values of $Y$ on Schubert (nested) matroids. We computed $Y$ and $Q$ of Schubert matroids exactly, by recursion over their flats. These are the sets $Z_i\cup S$ with $\lvert S\cap Z_j\rvert\le r_j-r_i-1$ for all $j>i$, along the chain of cyclic flats $(Z_j,r_j)$. Two checks were run:
+\begin{itemize}
+\item The same code reproduces exactly the polynomials $P_{G_{24}}$ and $Z_{G_{24}}$ of \cite[\S6]{Eb}.
+\item It agrees with brute force on all $254$ coloop-free nested matroids on at most $9$ elements.
+\end{itemize}
+The result is
+\begin{align*}
+ Y_{G_{24}}(t)={}&384307+4182528t+20507904t^2+59586560t^3+116705358t^4+164469228t^5\\
+ &+182101304t^6+164469228t^7+\cdots+384307t^{12},\\
+ Q_{G_{24}}(t)={}&384307+3043775t+10118252t^2+17201976t^3+15651086t^4+3812963t^5 .
+\end{align*}
+Both are log-concave; the smallest ratio $a_i^2/(a_{i-1}a_{i+1})$ of $Y_{G_{24}}$ is $1.2259$ (at the centre). As an independent check we computed Möbius invariants of contractions of $G_{24}$ by brute force over all subsets of the ground set (from a generator matrix of the code). Since flats of rank $\le6$ are Boolean and octads are the only rank-$7$ flats with non-trivial $Q$, this gives
+$a_0=\lvert\mu(G_{24})\rvert$, $a_1=24\,\lvert\mu(G_{24}/e)\rvert$, $a_2=276\cdot74304$, $a_3=2024\cdot 29440$, and $a_4=10626\cdot10668+759\cdot14\cdot315$, in agreement with the values above.
+
+\section{Rank five}\label{sec:rank5}
+
+For simple $\M$ of rank $5$, Lemma~\ref{lem:alt} gives $a_2-a_1=\sum_X(W_2(X)-W_1(X))-(W_2-W_1)$, summed over rank-$4$ flats $X$. The analogue of the linear proxy used in rank four cannot work. A linear inequality $\beta a_1\ge\alpha a_0+\gamma a_2$ implies $a_1^2\ge a_0a_2$ only if $\beta^2\le4\alpha\gamma$. Validity near $\mathrm{PG}(4,q)$ for large $q$ forces $\beta\ge\alpha+\gamma$. Together these force $2a_1\ge a_0+a_2$, which fails for the Boolean matroid $B_5$ (where $10<11$). Moreover the deletion increment of $a_2-a_1$ can be negative: it equals $1-[4]_q$ for every point of $\mathrm{PG}(4,q)$. We verified Conjecture~\ref{conj} on several thousand rank-five matroids, and beyond rank five on the families summarised below, without finding a counterexample:
+\begin{itemize}
+\item projective geometries with $q\le64$, $r\le16$, and their subspace deletions;
+\item braid matroids up to $K_{30}$;
+\item Dowling geometries;
+\item about $3\cdot10^{5}$ truncated direct sums;
+\item all nested matroids on at most $12$ elements;
+\item paving and elementary split matroids within packing bounds, and those built from known Steiner systems.
+\end{itemize}
+
+\section{Formal verification}
+\sloppy
+
+The combinatorial part of the argument is formalised in Lean~4 (v4.36.0) with Mathlib (v4.36.0), for finite matroids given by a rank function satisfying the axioms (R1)--(R3). The file \texttt{GRXConj15/Rank4.lean} proves three statements:
+\begin{itemize}
+\item \texttt{psi'\_nonneg}, which is Theorem~\ref{thm:psi} for every matroid of rank~$4$;
+\item \texttt{card\_le\_lines}, which is Lemma~\ref{lem:dw}, obtained from Mathlib's de~Bruijn--Erd\H{o}s inequality \texttt{Configuration.\allowbreak HasLines.\allowbreak card\_le};
+\item \texttt{logConcave\_rank4}, which is the final deduction in the proof of Theorem~\ref{thm:main}.
+\end{itemize}
+The third theorem takes the two coefficient identities of Corollary~\ref{cor:low} as hypotheses. These identities rest on Kazhdan--Lusztig--Stanley theory (palindromicity of $Y$ and $\deg Q<\rk/2$), which is \emph{not} formalised. We checked them instead by exact computation on random matroids.
+
+All three theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The compiled declarations were replayed through the kernel with \texttt{leanchecker} and \texttt{leanchecker-paranoid}. This replay uses the same kernel implementation as Lean itself, so it is not an independent kernel.
+
+\section*{Use of AI tools}
+The search, the proofs, the computer verification and the Lean formalisation were produced with the assistance of an AI system (Claude, Anthropic) under the direction of the author, who has checked the arguments and takes responsibility for the content.
+
+\section*{Data availability}
+Code (Python and C) and Lean sources are available at [repository URL].
+
+\begin{thebibliography}{10}
+\bibitem{BFMN} T.~Braden, L.~Ferroni, J.~P.~Matherne, M.~Nepal, \emph{Inverse Kazhdan--Lusztig polynomials of matroids under deletion}, arXiv:2510.01086.
+\bibitem{BHMPW} T.~Braden, J.~Huh, J.~P.~Matherne, N.~Proudfoot, B.~Wang, \emph{Singular Hodge theory for combinatorial geometries}, arXiv:2010.06088.
+\bibitem{dBE} N.~G.~de~Bruijn, P.~Erd\H{o}s, \emph{On a combinatorial problem}, Indag. Math. \textbf{10} (1948), 421--423.
+\bibitem{DW} T.~A.~Dowling, R.~M.~Wilson, \emph{Whitney number inequalities for geometric lattices}, Proc. Amer. Math. Soc. \textbf{47} (1975), 504--512.
+\bibitem{Eb} J.~N.~Eberhardt, \emph{Condensed configurations and valuative matroid invariants}, arXiv:2609.20903.
+\bibitem{EPW} B.~Elias, N.~Proudfoot, M.~Wakefield, \emph{The Kazhdan--Lusztig polynomial of a matroid}, Adv. Math. \textbf{299} (2016), 36--70.
+\bibitem{FMSV} L.~Ferroni, J.~P.~Matherne, M.~Stevens, L.~Vecchi, \emph{Hilbert--Poincar\'e series of matroid Chow rings and intersection cohomology}, Adv. Math. \textbf{449} (2024), 109733.
+\bibitem{GRX} A.~L.~L.~Gao, X.~Ruan, M.~H.~Y.~Xie, \emph{The inverse $Z$-polynomial of a matroid}, arXiv:2507.01332.
+\bibitem{GX} A.~L.~L.~Gao, M.~H.~Y.~Xie, \emph{The inverse Kazhdan--Lusztig polynomial of a matroid}, J. Combin. Theory Ser. B \textbf{151} (2021), 375--392.
+\end{thebibliography}
+
+\end{document}

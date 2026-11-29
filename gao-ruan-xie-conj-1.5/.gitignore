@@ -1,0 +1,5 @@
+lean/.lake/
+note/*.aux
+note/*.log
+note/*.out
+code/__pycache__/
