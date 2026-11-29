@@ -4,11 +4,11 @@
 
 ## Target
 
-- S. Marcott, *Positroids have the Rayleigh property* (arXiv:1611.03583, 2016): proves positroids
+- C. Marcott, *Positroids have the Rayleigh property* (arXiv:1611.03583, 2016): proves positroids
   are Rayleigh, states that it is unknown whether they are strongly Rayleigh, and presents the
   result as evidence that they might be.
-- *Positroids, Dressian and stable polynomials* (arXiv:2309.17091), Problem 32: "Are positroids
-  strongly Rayleigh?" The authors report that none of the 22 known non-HPP matroids on at most
+- A. K. Tewari, *Positroids, Dressian and stable polynomials* (arXiv:2309.17091), Problem 32: "Are
+  positroids strongly Rayleigh?" It reports that none of the 22 known non-HPP matroids on at most
   8 elements is a positroid.
 - A. K. Tewari, *Transversal matroids and the half plane property* (arXiv:2402.06302),
   Problem 35: do all rank-three positroids satisfy the half-plane property? And do all positroids?
@@ -40,6 +40,15 @@ Exact zero of `B_M` with every coordinate in the open right half-plane:
 
 `B_M(w) = 0` exactly; `z = i·w` is a zero with every `Im z_k > 0`. So `M` is not HPP, hence not
 strongly Rayleigh. Since `M` has rank 3 it is Rayleigh (Wagner), consistent with Marcott's theorem.
+
+`M` is also the transversal matroid of `A1 = {4,…,12}`, `A2 = {0,1,2,3,9,…,12}`, `A3 = {0,…,7}`
+(`E∖A_k` are the three lines), so it is an explicit counterexample to Choe–Oxley–Sokal–Wagner
+Conjecture 13.16 as well (Sokal reported unpublished counterexamples in 2005). It is not a lattice
+path matroid: for any presentation `(A1, A2, A3)` of a simple rank-3 transversal matroid the lines
+are the sets `E∖A_k` with at least 3 elements; in an interval presentation every element of
+`E∖A2` lies in `A1` only or `A3` only, so `E∖A2` is covered by its intersections with the other two
+lines, which here have at most one point in total. This is consistent with Tewari's theorem that
+lattice path matroids have the HPP.
 
 Second certificate (via Brändén, Adv. Math. 216 (2007), Thm 5.6): at `y_0 = y_1 = y_2 = −1` and
 `y_k = 2` for `k ∈ {4,…,7, 9,…,12}`, writing `B_M = a + b z_3 + c z_8 + d z_3 z_8`, the Rayleigh
@@ -84,7 +93,7 @@ solving the bilinear equation in `z_3, z_8` exactly over `ℚ(i)`.
    with `e_3` from the elementary-symmetric recurrence, in 128-bit integers. Output: 262 bases,
    24 non-bases, `B_M(w) = 0 + 0i`, `OK`.
 3. Lean 4.35.0 (commit `eb6cafb7`), core only, `Counterexample.lean`
-   (sha256 `3653ce5e…6f1f76e437f5`): `lean -o Counterexample.olean Counterexample.lean`.
+   (sha256 `fd2df629…c0dbc34f`): `lean -o Counterexample.olean Counterexample.lean`.
    `#print axioms rank_three_positroids_not_HPP` → `[propext]`. All computations by
    `decide +kernel`; no `native_decide`.
 4. Second kernel: `leanexport Counterexample -- rank_three_positroids_not_HPP

@@ -2,7 +2,7 @@
 A rank-3 positroid without the half-plane property.
 
 Open problem: are positroids strongly Rayleigh, equivalently, do they have the half-plane
-property? Asked by S. Marcott, "Positroids have the Rayleigh property" (arXiv:1611.03583, 2016);
+property? Asked by C. Marcott, "Positroids have the Rayleigh property" (arXiv:1611.03583, 2016);
 Problem 32 of "Positroids, Dressian and stable polynomials" (arXiv:2309.17091); Problem 35 of
 A. K. Tewari, "Transversal matroids and the half plane property" (arXiv:2402.06302), which asks it
 already for rank three.
