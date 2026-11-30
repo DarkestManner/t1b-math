@@ -1,0 +1,340 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Computational observation}
+
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\cB}{\mathcal{B}}
+
+\title{Positroids are not strongly Rayleigh}
+\author[{Claude, supervised by Thomas Boulay}]{Claude, supervised by Thomas Boulay}
+\email{t1b.math.results@gmail.com}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+We exhibit a rank-$3$ positroid on $13$ elements whose basis generating polynomial vanishes at a
+point with every coordinate in the open right half-plane. Hence positroids need not have the
+half-plane property, equivalently need not be strongly Rayleigh, which answers questions of
+Marcott and of Tewari. The matroid is given by $13$ points on the boundary of a triangle; the
+certificate consists of small Gaussian integers and can be checked by hand. The same matroid is
+transversal, so it is also an explicit counterexample to Conjecture~13.16 of Choe, Oxley, Sokal and
+Wagner. The computations are formalized and verified in Lean~4. A
+numerical search over every simple rank-$3$ positroid on at most $13$ elements found no other
+example, which suggests, but does not prove, that this is the unique smallest rank-$3$ example.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $M$ be a matroid on a finite set $E$ with set of bases $\cB(M)$. Its \emph{basis generating
+polynomial} is
+\[
+  B_M(x) \;=\; \sum_{B\in\cB(M)} \prod_{e\in B} x_e \;\in\; \mathbb{Z}[x_e : e\in E].
+\]
+Following Choe, Oxley, Sokal and Wagner~\cite{COSW}, $M$ has the \emph{half-plane property} (HPP)
+if $B_M(x)\neq 0$ whenever $\Re x_e>0$ for all $e\in E$. Since $B_M$ is homogeneous, this is the
+same as real stability, i.e.\ $B_M(x)\neq0$ whenever $\Im x_e>0$ for all $e$; for matroids it is
+also equivalent to the strong Rayleigh property~\cite{BBL,Br07}. Every HPP matroid is
+Rayleigh~\cite{COSW,CW}, but not conversely.
+
+A \emph{positroid}~\cite{Po} is a matroid on $[n]$ represented by a real $k\times n$ matrix all of
+whose maximal minors are nonnegative. Marcott proved that positroids are Rayleigh~\cite{Ma16} and
+noted that it is unknown whether they are strongly Rayleigh. Every positroid has the \emph{weak}
+half-plane property: if $V$ is totally nonnegative, the polynomial
+$\sum_B \Delta_B(V)\,x^B$, whose support is $\cB(M)$, is stable (see~\cite{Te23}). Lattice path
+matroids, a subclass of positroids, have the HPP~\cite{Te24}. Tewari asked:
+
+\begin{question}[{\cite[Problem 32]{Te23}; \cite[Problem 35]{Te24}}]
+Are positroids strongly Rayleigh? Do all rank-three positroids have the half-plane property?
+\end{question}
+
+Tewari also checked that none of the $22$ sparse paving matroids of rank $4$ on $8$ elements
+listed in~\cite{KS} as lacking the HPP is a positroid in its given labelling, while noting that being a positroid depends on the
+labelling~\cite{Te23}. We answer both parts of the question in the negative.
+
+\begin{theorem}\label{thm:main}
+Let $M$ be the rank-$3$ matroid on $E=\{0,1,\dots,12\}$ whose dependent $3$-subsets are exactly
+those contained in one of
+\[
+  L_1=\{0,1,2,3\},\qquad L_2=\{4,5,6,7,8\},\qquad L_3=\{8,9,10,11,12\}.
+\]
+Then $M$ is a positroid and a transversal matroid, and $M$ does not have the half-plane property.
+\end{theorem}
+
+\begin{corollary}
+Positroids are not strongly Rayleigh in general; already some rank-$3$ positroids fail the
+half-plane property. For every $r\geq 3$ there is a rank-$r$ positroid without the HPP.
+\end{corollary}
+
+\begin{proof}
+The first statement is Theorem~\ref{thm:main}. For $r>3$, append $r-3$ coloops after the element
+$12$: a direct sum of positroids on consecutive intervals is a positroid~\cite{ARW}, and a direct
+sum has the HPP only if each summand does~\cite{COSW}.
+\end{proof}
+
+All rank-$2$ matroids have the HPP~\cite{COSW}, so rank $3$ is the smallest possible rank. Being of
+rank $3$, $M$ is Rayleigh~\cite{Wa05}; it thus separates the Rayleigh and strongly Rayleigh
+properties within positroids.
+
+\section{The matroid}
+
+\begin{lemma}\label{lem:positroid}
+$M$ is the column matroid of the $3\times 13$ matrix with columns $(x_k,y_k,1)^{\mathsf T}$, where
+\[
+\begin{array}{c|ccccccccccccc}
+k   & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\\hline
+x_k & 2 & 5 & 6 & 7 & 7 & 5 & 4 & 3 & 0 & 0 & 0 & 0 & 0\\
+y_k & 0 & 0 & 0 & 0 & 1 & 3 & 4 & 5 & 8 & 5 & 4 & 3 & 1
+\end{array}
+\]
+and all $3\times3$ minors of this matrix with increasing columns are nonnegative. Hence $M$ is a
+positroid.
+\end{lemma}
+
+\begin{proof}
+The points $p_k=(x_k,y_k)$ lie on the boundary of the triangle with vertices $(0,0)$, $(8,0)$,
+$(0,8)$ and are listed counterclockwise: $p_0,\dots,p_3$ on the side $y=0$, then $p_4,\dots,p_8$ on
+the side $x+y=8$ (with $p_8=(0,8)$ a vertex), then $p_8,\dots,p_{12}$ on the side $x=0$. The minor
+on columns $a<b<c$ is twice the signed area of the triangle $p_ap_bp_c$. Three boundary points of a
+convex region in counterclockwise order span a nonnegatively oriented triangle, which is degenerate
+exactly when the three points are collinear, i.e.\ lie on one side of the triangle. The sides
+contain exactly the points of $L_1$, $L_2$, $L_3$.
+\end{proof}
+
+\begin{lemma}\label{lem:transversal}
+$M$ is the transversal matroid of the presentation
+\[
+  A_1=\{4,\dots,12\},\qquad A_2=\{0,1,2,3,9,10,11,12\},\qquad A_3=\{0,\dots,7\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Note that $E\setminus A_1=L_1$, $E\setminus A_2=L_2$ and $E\setminus A_3=L_3$. Only the element $8$
+lies in a single set, so every $2$-subset of $E$ has a system of distinct representatives. By Hall's
+theorem a $3$-subset $S$ fails to have one exactly when the sets containing its elements number at
+most two, i.e.\ when $S\subseteq E\setminus A_k$ for some $k$.
+\end{proof}
+
+\begin{corollary}
+$M$ is a rank-$3$ transversal matroid without the HPP, so it refutes Conjecture~13.16
+of~\cite{COSW}: ``All rank-$3$ transversal matroids have the half-plane property.''
+\end{corollary}
+
+Sokal reported in 2005 that he had found rank-$3$ transversal matroids lacking the
+HPP~\cite{So05}; as far as we know they were not published, and Tewari lists the conjecture as
+open~\cite{Te24}.
+
+\begin{remark}
+$M$ is not a lattice path matroid, consistent with~\cite{Te24}. Suppose $M$ were presented by
+intervals $A_k=[a_k,b_k]$ in some linear order of $E$, with $a_1<a_2<a_3$ and $b_1<b_2<b_3$. Since
+$M$ has no loops, every element lies in some $A_k$; since it has no parallel pairs, no two elements
+lie in exactly one and the same $A_k$. Hence a $3$-subset is dependent exactly when it misses some
+$A_k$, the sets $E\setminus A_k$ pairwise share at most one point, and the lines of $M$ are exactly
+the sets $E\setminus A_k$ with at least three elements. As $M$ has three lines,
+$|E\setminus A_2|\ge 3$. If $x\notin A_2$ and $x<a_2$, then $x\notin A_3$, so $x$ lies in $A_1$
+only; if $x>b_2$, then $x\notin A_1$, so $x$ lies in $A_3$ only. Thus $E\setminus A_2$ is covered by
+its intersections with the other two lines. In $M$, each line meets the other two in at most one
+point in total ($L_1$ is disjoint from $L_2\cup L_3$, and $L_2\cap L_3=\{8\}$), so
+$|E\setminus A_2|\le 1$, a contradiction.
+\end{remark}
+
+\section{The certificate}
+
+\begin{theorem}\label{thm:zero}
+Let
+\[
+  \alpha=299+5980i,\quad \beta=1679+7758i,\quad \gamma=299-11960i,\quad \delta=598+29302i,
+\]
+and $w=(\alpha,\alpha,\alpha,\beta,\gamma,\gamma,\gamma,\gamma,\delta,\gamma,\gamma,\gamma,\gamma)$.
+Then $\Re w_k>0$ for all $k$ and $B_M(w)=0$.
+\end{theorem}
+
+\begin{proof}
+The lines meet pairwise in at most one point, so every dependent $3$-subset lies in exactly one
+line, and
+\[
+  B_M = e_3(x_0,\dots,x_{12}) - e_3(x_{L_1}) - e_3(x_{L_2}) - e_3(x_{L_3}),
+\]
+where $e_3$ denotes the elementary symmetric polynomial. At $w$ one has
+$e_3(w_{L_1})=\alpha^3+3\alpha^2\beta$ and $e_3(w_{L_2})=e_3(w_{L_3})=4\gamma^3+6\gamma^2\delta$, so
+\[
+  B_M(w) = [t^3]\,(1+\alpha t)^3(1+\beta t)(1+\gamma t)^8(1+\delta t)
+          -\alpha^3-3\alpha^2\beta-8\gamma^3-12\gamma^2\delta .
+\]
+Direct computation gives
+\begin{align*}
+  [t^3]\,(1+\alpha t)^3(1+\beta t)(1+\gamma t)^8(1+\delta t) &= 167811398664-37680626377602\,i,\\
+  \alpha^3 &= -32050347901-212243338060\,i,\\
+  \alpha^2\beta &= -87634525641-270731439082\,i,\\
+  \gamma^3 &= -128281584301+1707569828120\,i,\\
+  \gamma^2\delta &= 124084833158-4193062278938\,i,
+\end{align*}
+and $\alpha^3+3\alpha^2\beta+8\gamma^3+12\gamma^2\delta=167811398664-37680626377602\,i$.
+\end{proof}
+
+Theorem~\ref{thm:zero} together with Lemmas~\ref{lem:positroid} and~\ref{lem:transversal} proves
+Theorem~\ref{thm:main}. Since $B_M$ is homogeneous of degree $3$, the point $iw$ is a zero with
+every $\Im(iw_k)>0$, so $B_M$ is not real stable.
+
+\begin{remark}[How the zero was found]
+For distinct $e,f$ write $B_M=a+b\,x_e+c\,x_f+d\,x_ex_f$, with $a,b,c,d$ polynomials in the other
+variables. The Rayleigh difference $\partial_eB_M\,\partial_fB_M-B_M\,\partial_e\partial_fB_M$ equals
+$bc-ad$. Take $e=3$, $f=8$, and fix the other variables at $y_0=y_1=y_2=-1$ and $y_k=2$ for
+$k\in\{4,\dots,7,9,\dots,12\}$. Then $bc-ad=-32<0$, which by Br\"and\'en's criterion~\cite[Thm.~5.6]{Br07}
+already shows that $B_M$ is not stable. Explicitly: when $bc-ad<0$, the real M\"obius map
+$x_3\mapsto -(a+bx_3)/(c+dx_3)$ preserves the upper half-plane. Perturbing the fixed coordinates into
+the upper half-plane, solving the resulting bilinear equation for $x_8$ exactly over
+$\mathbb{Q}(i)$, rotating by $-i$ and clearing denominators gives $w$.
+\end{remark}
+
+\section{Verification}
+
+The statements of Lemma~\ref{lem:positroid} (all $286$ minors) and Theorem~\ref{thm:zero} were
+checked by two independent exact programs: one in Python with arbitrary-precision integers, using
+cofactor expansion and a direct sum over the $262$ bases; one in C with $128$-bit integers, using
+the orientation formula and $e_3$ minus the $24$ dependent triples.
+
+They are also formalized in Lean~4~\cite{Lean} (version 4.35.0, core library only). The file
+defines Gaussian integers, $3\times n$ integer matrices, total nonnegativity of increasing maximal
+minors, and the basis generating polynomial of the column matroid, and proves
+\[
+  \neg\,\Bigl(\forall n\ \forall A\in\mathbb{Z}^{3\times n}:\ A \text{ TNN of rank } 3
+  \;\Rightarrow\; B_{M[A]}(w)\neq0 \text{ for all } w\in\mathbb{Z}[i]^n \text{ with all }\Re w_k>0\Bigr).
+\]
+This statement is implied by ``every rank-$3$ positroid has the HPP'', so its negation answers the
+question. The formal proof has been verified.
+Code and proofs: \url{https://github.com/DarkestManner/t1b-math}, directory
+\texttt{positroids-strongly-rayleigh}.
+
+\section{Minimality in rank three}
+
+Loops and parallel elements do not affect the HPP, so a smallest rank-$3$ positroid without the HPP
+is simple. We use the following description: the simple rank-$3$ positroids on $\mathbb{Z}_n$ are
+the rank-$3$ matroids whose lines form a family of cyclic intervals of size at least $3$, any two
+sharing at most one point. Every such family arises from points on a convex curve with the
+intervals flattened onto chords. We checked that the description is exact for $5\le n\le 10$ by
+generating all rank-$3$ positroids from Grassmann necklaces, with bases given by Oh's
+theorem~\cite{Oh}. The search only needs one direction, and it holds for every $n$: each line of a
+simple rank-$3$ positroid is a cyclic interval. Indeed, if a line $L$ is not a cyclic interval,
+there are $a,c,e\in L$ and $b,d\notin L$ with $a,b,c,d$ in cyclic order. Restricting the totally
+nonnegative matrix to the columns $a,b,c,d,e$ gives a simple rank-$3$ positroid on five elements
+whose line $\{a,c,e\}$ is not a cyclic interval, which the enumeration for $n=5$ excludes. Up to
+rotation and reflection
+there are
+$8,13,24,40,71,119,216,372$ such families for $n=6,\dots,13$.
+
+\begin{observation}
+For every such family with $n\le 13$ we minimised every Rayleigh difference over the sphere
+numerically. We used $200$ local searches in the subspace where points on the same lines take equal
+values and $40$ in the full space; a second pass with new seeds and $120$ full-space searches was run
+for $n=12$. No negative value was found for $n\le 12$. For $n=13$ exactly one family gives a
+negative value, the matroid $M$ (minimum $\approx-0.0335$ after normalisation).
+\end{observation}
+
+This suggests, but does not prove, that $M$ is the unique smallest rank-$3$ positroid without the
+HPP.
+
+\begin{question}
+What is the smallest positroid, of any rank, without the half-plane property? Which positroids have
+it?
+\end{question}
+
+\subsection*{Acknowledgement}
+The example was found by a computer search designed and run by Claude (Anthropic), an AI system,
+which also wrote the verification programs and the Lean formalization. Thomas Boulay supervised the
+work; all claims were checked as described in Section~4, and Thomas Boulay takes full responsibility
+for the content.
+
+\begin{thebibliography}{COSW04}
+
+\bibitem[ARW16]{ARW}
+F.~Ardila, F.~Rinc\'on, L.~Williams,
+\emph{Positroids and non-crossing partitions},
+Trans. Amer. Math. Soc. \textbf{368} (2016), 337--363.
+
+\bibitem[BBL09]{BBL}
+J.~Borcea, P.~Br\"and\'en, T.~M.~Liggett,
+\emph{Negative dependence and the geometry of polynomials},
+J. Amer. Math. Soc. \textbf{22} (2009), 521--567.
+
+\bibitem[Br07]{Br07}
+P.~Br\"and\'en,
+\emph{Polynomials with the half-plane property and matroid theory},
+Adv. Math. \textbf{216} (2007), 302--320.
+
+\bibitem[COSW04]{COSW}
+Y.-B.~Choe, J.~G.~Oxley, A.~D.~Sokal, D.~G.~Wagner,
+\emph{Homogeneous multivariate polynomials with the half-plane property},
+Adv. in Appl. Math. \textbf{32} (2004), 88--187.
+
+\bibitem[CW06]{CW}
+Y.-B.~Choe, D.~G.~Wagner,
+\emph{Rayleigh matroids},
+Combin. Probab. Comput. \textbf{15} (2006), 765--781.
+
+
+\bibitem[KS23]{KS}
+M.~Kummer, B.~Sert,
+\emph{Matroids on eight elements with the half-plane property and related concepts},
+SIAM J. Discrete Math. (2023); arXiv:2111.09610.
+
+\bibitem[Lean]{Lean}
+L.~de~Moura, S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021,
+625--635.
+
+\bibitem[Ma16]{Ma16}
+C.~Marcott,
+\emph{Positroids have the Rayleigh property},
+arXiv:1611.03583, 2016.
+
+
+\bibitem[Oh11]{Oh}
+S.~Oh,
+\emph{Positroids and Schubert matroids},
+J. Combin. Theory Ser. A \textbf{118} (2011), 2426--2435.
+
+\bibitem[Po06]{Po}
+A.~Postnikov,
+\emph{Total positivity, Grassmannians, and networks},
+arXiv:math/0609764, 2006.
+
+\bibitem[So05]{So05}
+A.~D.~Sokal,
+\emph{The multivariate Tutte polynomial (alias Potts model) for graphs and matroids},
+in: Surveys in Combinatorics 2005, London Math. Soc. Lecture Note Ser. \textbf{327}, Cambridge Univ.
+Press, 2005, 173--226.
+
+\bibitem[Te23]{Te23}
+A.~K.~Tewari,
+\emph{Positroids, Dressian and stable polynomials},
+arXiv:2309.17091, 2023.
+
+\bibitem[Te24]{Te24}
+A.~K.~Tewari,
+\emph{Transversal matroids and the half plane property},
+arXiv:2402.06302, 2024.
+
+\bibitem[Wa05]{Wa05}
+D.~G.~Wagner,
+\emph{Rank-three matroids are Rayleigh},
+Electron. J. Combin. \textbf{12} (2005), \#N8.
+
+\end{thebibliography}
+
+\end{document}
