@@ -1,0 +1,12 @@
+check 1, row B (FS-type, orbit, PySAT, one solve per prefix, budget 1e5 conflicts): {(80, 'False'): 4508, (80, 'None'): 23, (100, 'False'): 58532, (150, 'False'): 103277}
+  (L=80 was stopped before completion; only L=150 and L=100 are claimed)
+check 1, row A (no symmetry, PySAT, one solve per prefix, budget 3e5): literal_all.txt n 539 L 150: 1289 prefixes {SAT: 0, UNSAT: 1289, unknown: 0}, max 4.1 s
+  (also L 200: 1470 prefixes, all UNSAT)
+check 1 controls (PySAT): n 538 L 200 from the same words: 899 SAT, 571 UNSAT (prefixes of 536/537 words need not extend to 538);
+  normal forms of the 538 family at N = 539 (FS-free symmetric): L 144: 90/90 SAT; L 80: 35/35 SAT; L 50, 45, 40, 35, 30: never UNSAT
+control (PySAT, no symmetry): the 774 distinct length-150 prefixes of the 997 distinct published 538 words, at n = 538: 774 SAT, 0 UNSAT
+control (C pipeline): encode.c 538 + trie of those 774 prefixes: CaDiCaL exit 10 (SAT); the model decodes to a valid colouring of [1,538] with a listed prefix
+control (C pipeline): frame_enc.c 539 (symmetric, cyclic, no frame) + trie of the 35 normal-form 538 prefixes of length 80: exit 10 (SAT)
+check 1, row D (FS-type, PySAT, unbounded): norm_538 prefixes of length 80: n 539 L 80 tested 35 {True: 0, False: 35, None: 0} alive_words 0 (911s)
+check 1, row D' (FS-type, PySAT, unbounded): norm_537 prefixes of length 100: n 539 L 100 tested 383 {True: 0, False: 383, None: 0} alive_words 0 (11s)
+also (one check only, C encoding + CaDiCaL 2.1.2, no proof): the 21 hardest row-D prefixes one by one: all UNSAT, 11-28 s each (fstype_norm538_L80_survivors.log)

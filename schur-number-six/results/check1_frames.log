@@ -1,0 +1,8 @@
+# Check 1 for row C: CNF from search/frameg.py (python3 frameg.py 540 Q 38 180,360), CaDiCaL 2.1.2, exit 20 = UNSAT
+N 540 Q 150 d 38 E 180,360 exit 20 sec 327
+N 540 Q 152 d 38 E 180,360 exit 20 sec 455
+N 540 Q 149 d 38 E 180,360 exit 20 sec 317
+N 540 Q 153 d 38 E 180,360 exit 20 sec 462
+N 540 Q 148 d 38 E 180,360 exit 20 sec 292
+N 540 Q 154 d 38 E 180,360 exit 20 sec 318
+N 540 Q 151 d 38 E 180,360 exit 20 sec 401   (first run, same generator)

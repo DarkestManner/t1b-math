@@ -1,0 +1,13 @@
+# Certificate runs: CNF from encode.c / frame_enc.c (+ trie_cnf.py), CaDiCaL 2.1.2 --lrat --binary=false, proof checked by lrat_check.c, then deleted.
+# cadical exit 20 = UNSAT; cnf_sha256 = first 16 hex digits. Rebuild any line with certify.sh (see VERDICT.md).
+fs_orbit100 cadical_exit 20 solve_sec 333 lrat_bytes 1411072877 check_exit 0 check_sec 20 s VERIFIED UNSAT (12303240 steps) cnf_sha256 0ffd97fe71426705
+gen_lit150 cadical_exit 20 solve_sec 591 lrat_bytes 3110068583 check_exit 0 check_sec 37 s VERIFIED UNSAT (7548609 steps) cnf_sha256 5eddb6fa3f081fa2
+frame_Q148 cadical_exit 20 solve_sec 359 lrat_bytes 1919607730 check_exit 0 check_sec 34 s VERIFIED UNSAT (5163632 steps) cnf_sha256 a3dfebabdffaf84c
+frame_Q149 cadical_exit 20 solve_sec 461 lrat_bytes 2279186887 check_exit 0 check_sec 41 s VERIFIED UNSAT (5972264 steps) cnf_sha256 4abe9bb24ce354a3
+frame_Q150 cadical_exit 20 solve_sec 460 lrat_bytes 2100518181 check_exit 0 check_sec 29 s VERIFIED UNSAT (5512541 steps) cnf_sha256 116f8053af56509f
+fs_norm537_100 cadical_exit 20 solve_sec 17 lrat_bytes 166389211 check_exit 0 check_sec 3 s VERIFIED UNSAT (700366 steps) cnf_sha256 c7b4096838946540
+fs_norm538_80 cadical_exit 20 solve_sec 42 lrat_bytes 305871525 check_exit 0 check_sec 4 s VERIFIED UNSAT (968408 steps) cnf_sha256 3e3ec673e87fadad
+frame_Q152 cadical_exit 20 solve_sec 589 lrat_bytes 2826928138 check_exit 0 check_sec 45 s VERIFIED UNSAT (7085912 steps) cnf_sha256 aff87463b52df08c
+frame_Q154 cadical_exit 20 solve_sec 765 lrat_bytes 2281257110 check_exit 0 check_sec 66 s VERIFIED UNSAT (5957062 steps) cnf_sha256 9b05564196a40816
+frame_Q153 cadical_exit 20 solve_sec 1022 lrat_bytes 3343532098 check_exit 0 check_sec 81 s VERIFIED UNSAT (8068675 steps) cnf_sha256 da1f83aec7fa0de0
+frame_Q151 cadical_exit 20 solve_sec 429 lrat_bytes 2598471099 check_exit 0 check_sec 34 s VERIFIED UNSAT (6573600 steps) cnf_sha256 a2fc40448f0d5904
