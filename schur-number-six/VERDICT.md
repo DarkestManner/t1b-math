@@ -47,6 +47,11 @@ and did not find one.
      (35 prefixes), or (**D′**) on `[1, 100]` with a unit-normal form of the 537 family (383).
 4. **`S(6) ≥ 538` (formal)**, by an encoding independent of McKenna's.
 
+Undecided when stopped: FS-type, orbit prefixes of length 80 (39,945; some survive 10^5 conflicts
+each); FS-type, 537 normal forms at length 80 and 538 normal forms at length 60 (one combined formula
+each, no answer after 38 minutes of CaDiCaL); no symmetry, published prefixes of length 100 (dozens
+undecided at 3·10^5 conflicts each).
+
 Not settled: FS-type colourings that leave the known colourings within their first 100 entries
 (which the four-colour case suggests is where a 539 would be), and non-FS-type colourings far from
 the records.
