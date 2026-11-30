@@ -31,7 +31,7 @@ half-plane property, equivalently need not be strongly Rayleigh, which answers q
 Marcott and of Tewari. The matroid is given by $13$ points on the boundary of a triangle; the
 certificate consists of small Gaussian integers and can be checked by hand. The same matroid is
 transversal, so it is also an explicit counterexample to Conjecture~13.16 of Choe, Oxley, Sokal and
-Wagner. The computations are formalized and verified in Lean~4. A
+Wagner. The computations are formalized in Lean~4 and checked by two independent kernels. A
 numerical search over every simple rank-$3$ positroid on at most $13$ elements found no other
 example, which suggests, but does not prove, that this is the unique smallest rank-$3$ example.
 \end{abstract}
@@ -216,7 +216,11 @@ minors, and the basis generating polynomial of the column matroid, and proves
   \;\Rightarrow\; B_{M[A]}(w)\neq0 \text{ for all } w\in\mathbb{Z}[i]^n \text{ with all }\Re w_k>0\Bigr).
 \]
 This statement is implied by ``every rank-$3$ positroid has the HPP'', so its negation answers the
-question. The formal proof has been verified.
+question. All computations are checked by the kernel (\texttt{decide +kernel}); the only axiom used
+is \texttt{propext}. The exported proof was also accepted by two external checkers: the
+independent Rust type checker \texttt{nanoda} by C.~Bailey~\cite{nanoda}, version 0.4.19, and
+\texttt{con-leche} by the Lean FRO~\cite{conleche}, run in its \texttt{--verified} mode. Binaries of
+both ship in the \texttt{bin/} directory of the Lean 4.35.0 release.
 Code and proofs: \url{https://github.com/DarkestManner/t1b-math}, directory
 \texttt{positroids-strongly-rayleigh}.
 
@@ -286,6 +290,11 @@ Y.-B.~Choe, D.~G.~Wagner,
 \emph{Rayleigh matroids},
 Combin. Probab. Comput. \textbf{15} (2006), 765--781.
 
+\bibitem[CL]{conleche}
+Lean FRO,
+\texttt{con-leche}, a checker for exported Lean 4 proofs, distributed with Lean 4.35.0,
+\url{https://github.com/leanprover/lean4/releases/tag/v4.35.0}.
+
 
 \bibitem[KS23]{KS}
 M.~Kummer, B.~Sert,
@@ -302,6 +311,11 @@ in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}
 C.~Marcott,
 \emph{Positroids have the Rayleigh property},
 arXiv:1611.03583, 2016.
+
+\bibitem[nanoda]{nanoda}
+C.~Bailey,
+\texttt{nanoda\_lib}, an external type checker for Lean 4,
+\url{https://github.com/ammkrn/nanoda_lib}.
 
 
 \bibitem[Oh11]{Oh}
